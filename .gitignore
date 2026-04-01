@@ -1,0 +1,76 @@
+# Data directories (large files)
+data/
+logs/
+*.jsonl
+
+# Model checkpoints
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb
+.ipynb_checkpoints/
+
+# WandB
+wandb/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Evaluation results
+eval_results.json
+
+# Claude Code settings
+.claude/
+
+# Ruff cache
+.ruff_cache/
+
+# Pip install artifact (=2.2.0)
+=2.2.0
+
+# Build script artifacts (remove these from repo)
+gemini_output.txt
+build_repo.py
+STaR_Training_Colab.ipynb
+
+# Local planning artifacts
+LOCAL_IMPROVEMENT_PLAN.md

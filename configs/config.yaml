@@ -1,0 +1,37 @@
+project:
+  name: "llama3-star-gsm8k"
+  seed: 42
+  output_dir: "./data/processed"
+  checkpoint_dir: "./data/checkpoints"
+  num_iterations: 3
+
+model:
+  base_model: "unsloth/Meta-Llama-3.1-8B-Instruct"
+  max_seq_length: 2048
+  load_in_4bit: true
+
+generation:
+  num_samples: 16             # High N for coverage (Best-of-N sampling)
+  temperature: 0.8
+  top_p: 0.95
+  batch_size: 512             # Adjust for VRAM (512 for A100, 128 for 4090)
+  rationalization: true       # Enable Hint-Injection recovery for failed problems
+
+filtering:
+  min_trace_length: 50        # Minimum chars to prevent format drift
+  skip_solved: true          # Skip already solved questions in generation
+
+training:
+  batch_size: 4
+  grad_accumulation: 4        # Effective batch = 16
+  learning_rate: 2.0e-4
+  epochs: 1
+  warmup_ratio: 0.03          # 3% warmup steps
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  logging_steps: 10
+  use_wandb: true             # Enable wandb logging (set false to disable)
+  save_checkpoints: true     # Save model checkpoints during training
+  save_freq: 1               # Save checkpoint every N epochs
+  save_total_limit: 3        # Max number of checkpoints to keep
